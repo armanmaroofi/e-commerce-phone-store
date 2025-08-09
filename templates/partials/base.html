@@ -1,0 +1,227 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه MrPhone</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Beiruti:wght@500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static '/css/bootstrap.rtl.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static '/css/index.css' %}">
+</head>
+<body class="dark-bg-black">
+    <!-- header -->
+    <!-- offcanvas navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-bg bg-light">
+      <div class="container">
+        <!-- logo -->
+        <a class="logo-pic navbar-brand mb-4" href="#"><img src="{% static '/images/logos/00-100.jpg' %}" alt="" style="width: 50px; border-radius: 10dvh;"></a>
+        <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- sidebar -->
+        <div class="sidebar offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">فروشگاه</h5>
+            <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+
+          <!-- sidebar body -->
+          <div class="offcanvas-body">
+            <ul class="navbar-nav d-flex align-items-center flex-grow-1 mt-3 pe-3">
+              <!-- search bar and accordion menu -->
+              <li class="nav-item w-100 d-block d-lg-none">
+                <div class="accordion mb-2 " id="accordionExample">
+                  <!-- main menu item -->
+                  <div class="accordion-item text-white bg-transparent">
+                    <h2 class="accordion-header" id="headingOne">
+                      <!-- menu item 1 -->
+                      <button class="accordion-button collapsed shadow-none text-white" style="background-color: transparent;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                        گوشی آیفون
+                      </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                      <!-- submenu items 1 -->
+                      <div class="accordion-body">
+                        iphone 12
+                      </div>
+                      <div class="accordion-body">
+                        iphone 13
+                      </div>
+                      <div class="accordion-body">
+                        iphone 14
+                      </div>
+                      <div class="accordion-body">
+                        iphone 15
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item  bg-transparent text-white">
+                    <h2 class="accordion-header" id="headingTwo">
+                      <button class="accordion-button collapsed shadow-none text-white" style="background-color: transparent;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        گوشی دست دوم
+                      </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                      <div class="accordion-body">
+                        <div class="accordion-body">
+                        iphone 12
+                      </div>
+                      <div class="accordion-body">
+                        iphone 13
+                      </div>
+                      <div class="accordion-body">
+                        iphone 14
+                      </div>
+                      <div class="accordion-body">
+                        iphone 15
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item  bg-transparent text-white">
+                    <h2 class="accordion-header" id="headingThree">
+                      <button class="accordion-button collapsed shadow-none text-white" style="background-color: transparent;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        لپ تاپ
+                      </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                      <div class="accordion-body">
+                        <div class="accordion-body">
+                        iphone 12
+                      </div>
+                      <div class="accordion-body">
+                        iphone 13
+                      </div>
+                      <div class="accordion-body">
+                        iphone 14
+                      </div>
+                      <div class="accordion-body">
+                        iphone 15
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="nav-item">
+                <form class="d-flex" role="search">
+                  <div class="input-group">
+                    <button class="btn btn-light border border-1 border-secondary border-opacity-50" type="search" placeholder="Search" aria-label="Search" id="button-addon1" style="border-top-right-radius: 16px; border-bottom-right-radius: 16px;">
+                      <i class="bi bi-search"></i>
+                    </button>
+                    <input type="text" class="form-control" placeholder="جستوجو در مسترفون..." aria-label="Example text with button addon" aria-describedby="button-addon1" style="border-top-left-radius: 16px; border-bottom-left-radius: 16px;">
+                  </div>
+                </form>
+              </li>
+            </ul>
+            <ul class="sidebar2 nav d-flex align-items-center justify-content-end">
+              <!-- <li class="nav-item me-3">
+                <a href="" class="text-decoration-none" ><i class="bi bi-moon fs-4 lh-1 text-black" id="contact-us"></i></a>
+              </li> -->
+              <!-- <i class="line-account me-3"></i> -->
+              <li class="nav-item me-3">
+                <a href="" class="text-decoration-none" ><i class="bi bi-telephone-outbound fs-4 lh-1 text-black" id="contact-us"></i></a>
+              </li>
+              <i class="line-account me-3"></i>
+              <!-- sign in/up -->
+              <li class="nav-item me-3 ">
+                <a href="" class="text-decoration-none me-1 si">ورود</a>
+                <a href="" class="text-white text-decoration-none px-3 py-1 bg-secondary rounded-4 ">ثبت نام</a>
+              </li>
+              <i class="line-account me-2"></i>
+              <li class="nav-item ms-3">
+                <button class="btn position-relative bg-transparent" >
+                  <i class="bi bi-cart fs-4 lh-1 text-black" id="cart"></i>
+                  <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-warning">
+                    3+
+                    <span class="visually-hidden">Products</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- navbar number 2 -->
+          <nav class="custom-dropdown dropdown-hover border-bottom d-none d-lg-block" id="myNavbar">
+            <ul class="d-flex align-items-center">
+              <li><a class="text-black " href="#"><i class="bi bi-house-door"></i> خانه</a></li>
+              <i class="line-account"></i>
+              <li>
+                <a href="#" class="text-black "><i class="bi bi-phone"></i> محصولات<i class="bi bi-arrow-down"></i></a>
+                <ul class="border border-1 border-dark rounded mt-3 ps-1 pt-1 pb-2 bg-light ">
+                  <li><a class="text-black " href="#">طراحی سایت</a></li>
+                  <li>
+                    <a class="text-black " href="#">برنامه‌نویسی &raquo;</a>
+                    <ul class="border border-1 border-dark rounded ps-1 pt-1 pb-2 bg-light">
+                      <li><a class="text-black " href="#">فرانت‌اند</a></li>
+                      <li><a class="text-black " href="#">بک‌اند</a></li>
+                      <li><a class="text-black " href="#">فول‌استک</a></li>
+                    </ul>
+                  </li>
+                  <li><a class="text-black " href="#">سئو</a></li>
+                </ul>
+              </li>
+              <i class="line-account"></i>
+              <li><a class="text-black " href="#"><i class="bi bi-telephone"></i> تماس با ما</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </nav>
+    <!-- /header -->
+
+    
+
+    {% block content %}
+    {% endblock content %}
+
+
+    <!-- footer -->
+    <div class="container-fluid footer">
+      <div class="d-flex justify-content-between align-items-center pt-3">
+        <img src="{% static '/images/logos/00-100.jpg' %}" style="width: 125px;" alt="">
+        <button class="btn btn-dark h-25" id="back-to-top-btn">برگشت به بالا<i class="bi bi-arrow-up"></i></button>
+      </div>
+      <hr class="text-white">
+      <div class="container text-center">
+        <div class="row text-white">
+          <div class="col-lg-6">
+            <h5>ارتباط باما</h5>
+            <br>
+            <p>تلفن : 09141451213</p>
+            <p>ایمیل : email@email.com</p>
+          </div>
+          <div class="col-lg-6 socials">
+            <a href="">
+              <i class="bi bi-instagram fs-1 pe-3"></i>
+            </a>
+            <a href="">
+              <i class="bi bi-telegram fs-1 pe-3"></i>
+            </a>
+            <a href="">
+              <i class="bi bi-whatsapp fs-1 pe-3"></i>
+            </a>
+            <a href="">
+              <i class="bi bi-telephone fs-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <br>
+      <p class="text-white text-center pb-3 m-0">تمامی حقوق مادی و معنوی این سایت متعلق به مسترفون می‌باشد.&copy;</p>
+    </div>
+    <!-- /footer -->
+
+    <script src="{% static '/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static '/js/index.js' %}"></script>
+</body>
+</html>
