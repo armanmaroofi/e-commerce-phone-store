@@ -27,5 +27,9 @@ class UserSignUpForm(UserCreationForm):
         fields = ['email', 'username', 'password1', 'password2']
     
 # from userauths.models import User
-# o = User.objects.get(id=10)
+# o = User.objects.get(id=11)
 # o.delete()
+# from userauths.models import User
+# o = User.objects.get(id=13)
+# o.is_staff = 1
+# o.save()
