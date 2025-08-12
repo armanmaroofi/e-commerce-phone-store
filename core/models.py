@@ -2,13 +2,15 @@ from django.db import models
 from shortuuid.django_fields import ShortUUIDField
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.utils.html import mark_safe
+from django_resized import ResizedImageField
 
 # Create your models here.
 
 class Category(models.Model):
     cid = ShortUUIDField(unique=True, length=10, max_length=20, prefix='cat', alphabet='abcdefgh12345') # catacegh1325
-    title = models.CharField(max_length=100)
-    
+    title = models.CharField(max_length=100, verbose_name='نام دسته بندی')
+    parent = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, related_name='children')
+    # slug = models.SlugField(unique=True, allow_unicode=True, null=False)  # for URLs
     class Meta:
         verbose_name_plural = 'Categories'
         
@@ -37,9 +39,11 @@ class Phone(models.Model):
     title = models.CharField(max_length=100, default='Phone')
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True)
     description = models.TextField(null=True, blank=True, default='this is products description')
+    
     price = models.IntegerField(validators=[MaxValueValidator(1000000000)], default='20000')
     old_price = models.IntegerField(validators=[MaxValueValidator(1000000000)], default='30000')
-    image = models.ImageField(upload_to='phone_photos/', default='phone.jpg')
+    # (help_text='Main image', upload_to='phone_photos/', default='phone.jpg')
+    image = ResizedImageField(size=[800, 800], quality=75, upload_to="phone_photos/", force_format='WEBP')
     in_stock = models.BooleanField(default=True)
 
     # phones can have multiple colors, and each color can belong to multiple phones
@@ -91,12 +95,52 @@ class Phone(models.Model):
 # multiple images
 class PhoneImages(models.Model):
     phone = models.ForeignKey(Phone, on_delete=models.CASCADE, related_name='extra_images')
-    image = models.ImageField(upload_to='phone_photos/')
+    # image = models.ImageField(upload_to='phone_photos/')
+    image = ResizedImageField(size=[800, 800], quality=75, upload_to="phone_photos/", force_format='WEBP')
 
     class Meta:
         verbose_name_plural = 'Phone Images'
 
 
+
+class Accessory(models.Model):
+    pid = ShortUUIDField(unique=True, length=10, max_length=20, alphabet='abcdefgh12345')
+    
+    title = models.CharField(max_length=100, default='Accessory')
+    category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True)
+    description = models.TextField(null=True, blank=True, default='this is products description')
+    
+    price = models.IntegerField(validators=[MaxValueValidator(1000000000)], default='100000')
+    old_price = models.IntegerField(validators=[MaxValueValidator(1000000000)], default='120000')
+    
+    # image = models.ImageField(help_text='Main image', upload_to='accessory_photos/', default='phone.jpg')
+    image = ResizedImageField(size=[800, 800], quality=75, upload_to="accessory_photos/", force_format='WEBP')
+
+    in_stock = models.BooleanField(default=True)
+    
+    tags = models.ForeignKey(Tags, on_delete=models.SET_NULL, null=True, blank=True)
+    
+    date = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    sku = ShortUUIDField(unique=True, length=4, max_length=10, prefix='sku', alphabet='1234567890')
+    
+    class Meta:
+        verbose_name_plural = 'Accessories'
+
+    def accessory_image(self):
+        return mark_safe('<img src="%s" width="50" height="50"/>' % (self.image.url))
+    
+    def __str__(self):
+        return self.title
+    
+
+class AccessoryImages(models.Model):
+    accessory = models.ForeignKey(Accessory, on_delete=models.CASCADE, related_name='extra_accessory_images')
+    # image = models.ImageField(upload_to='accessory_photos/')
+    image = ResizedImageField(size=[800, 800], quality=75, upload_to="accessory_photos/", force_format='WEBP')
+    
+    class Meta:
+        verbose_name_plural = 'Accessory Images'
 
 
 

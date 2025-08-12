@@ -123,6 +123,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
+# media files
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
@@ -131,6 +132,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# custom user model
 AUTH_USER_MODEL = 'userauths.User'
 
 
@@ -144,27 +146,12 @@ EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
 
 
+# jazzmin settings
 JAZZMIN_SETTINGS = {
-    # title of the window (Will default to current_admin_site.site_title if absent or None)
     "site_title": "Mr Phone Admin Page",
-
-    # Title on the login screen (19 chars max) (defaults to current_admin_site.site_header if absent or None)
     "site_header": "Mr Phone",
-
-    # Title on the brand (19 chars max) (defaults to current_admin_site.site_header if absent or None)
     "site_brand": "Mr Phone",
-
-    # Logo to use for your site, must be present in static files, used for brand on top left
     "site_logo": "images/logos/IMG_20240702_190704_415.jpg",
-
-    # Logo to use for your site, must be present in static files, used for login form logo (defaults to site_logo)
     # "login_logo": None,
-
     "welcome_sign": "Welcome to Mr Phone, Admin!",
-    
-    # "language_chooser": True,
-        
-    # "custom_css": "css/jazz.css",
-    
-    "theme": "darkly",
 }
