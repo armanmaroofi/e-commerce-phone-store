@@ -1,6 +1,6 @@
 {% extends 'partials/base.html' %}
 {% load static %}
-
+{% load price_filters %}
 
 
 
@@ -52,305 +52,67 @@
      <section class="product mt-5"> 
         <div class="flex d-flex align-items-center justify-content-between">
           <h2 class="product-category">گوشی ها</h2>
-          <a style="text-decoration: none; color: black; z-index: 9;" class="me-4" href="">مشاهده همه</a>
+          <a style="text-decoration: none; color: black; z-index: 9;" class="me-4" href="{% url 'core:product_list' 'phone' %}">مشاهده همه</a>
         </div>
         <button class="pre-btn"><img src="{% static '/images/arrow.png' %}" alt=""></button>
         <button class="nxt-btn"><img src="{% static '/images/arrow.png' %}" alt=""></button>s
         <div class="product-container" style="height: 500px;">
+            {% for phone in phones|slice:":15" %}
             <div class="product-card">
                 <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card1.jpg' %}" class="product-thumb" alt="">
+                  {% if phone.get_percentage != 0 %}   
+                    <span class="discount-tag">{{ phone.get_percentage|floatformat:0 }}% تخفیف</span>
+                  {% endif %}
+                    <img src="{{ phone.image.url }}" class="product-thumb" alt="">
                     <button class="card-btn">ادامه خرید</button>
                 </div>
                 <div class="product-info">
                     <a href="">
-                      <h2 class="product-brand">محصول</h2>
+                      <h2 class="product-brand">{{ phone.title }}</h2>
                     </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
+                    <p class="product-short-description">{{ phone.description|truncatechars:40 }}</p>
+                    {% if phone.price != phone.old_price %}
+                    <span class="actual-price">{{ phone.old_price|intcomma_fa }}</span>
+                    {% endif %}
+                    <span class="price">{{ phone.price|intcomma_fa }} تومان</span>
                 </div>
             </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card2.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card3.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card4.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card5.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card6.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card7.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card8.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card9.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card10.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
+            {% endfor %}
         </div>
     </section>
     <!-- /phones swiper -->
 
 
     <!-- accessories swiper -->
-    <section class="product mt-5"> 
+    <section class="product"> 
         <div class="flex d-flex align-items-center justify-content-between">
           <h2 class="product-category">لوازم جانبی</h2>
-          <a style="text-decoration: none; color: black; z-index: 9;" class="me-4" href="">مشاهده همه</a>
+          <a style="text-decoration: none; color: black; z-index: 9;" class="me-4" href="{% url 'core:product_list' 'accessory' %}">مشاهده همه</a>
         </div>
         <button class="pre-btn"><img src="{% static '/images/arrow.png' %}" alt=""></button>
         <button class="nxt-btn"><img src="{% static '/images/arrow.png' %}" alt=""></button>s
         <div class="product-container" style="height: 500px;">
+          {% for accessory in accessories %}
             <div class="product-card">
                 <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card1.jpg' %}" class="product-thumb" alt="">
+                    {% if accessory.get_percentage != 0 %}
+                    <span class="discount-tag">{{ accessory.get_percentage|floatformat:0 }}% تخفیف</span>
+                    {% endif %}
+                    <img src="{{ accessory.image.url }}" class="product-thumb" alt="">
                     <button class="card-btn">ادامه خرید</button>
                 </div>
                 <div class="product-info">
                     <a href="">
-                      <h2 class="product-brand">محصول</h2>
+                      <h2 class="product-brand">{{ accessory.title }}</h2>
                     </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
+                    <p class="product-short-description">{{ accessory.description }}</p>
+                    {% if accessory.price != accessory.old_price %}
+                    <span class="actual-price">{{ accessory.old_price|intcomma_fa }}</span>
+                    {% endif %}
+                    <span class="price">{{ accessory.price|intcomma_fa }} تومان</span>
                 </div>
             </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card2.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card3.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card4.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card5.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card6.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card7.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card8.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card9.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="discount-tag">50% تخفیف</span>
-                    <img src="{% static '/images/card10.jpg' %}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
-                </div>
-                <div class="product-info">
-                    <a href="">
-                      <h2 class="product-brand">محصول</h2>
-                    </a>
-                    <p class="product-short-description">توضیحات کوتاه درباره محصول...</p>
-                    <span class="price">8،330،000</span><span class="actual-price">9،000،000</span>
-                </div>
-            </div>
+          {% endfor %}
         </div>
     </section>
     <!-- /accessories swiper -->

@@ -88,7 +88,7 @@ class Phone(models.Model):
     
     def get_percentage(self):
         new_price = (self.price / self.old_price) * 100
-        return new_price
+        return 100 - new_price
 
 
 
@@ -132,6 +132,10 @@ class Accessory(models.Model):
     
     def __str__(self):
         return self.title
+    
+    def get_percentage(self):
+        new_price = (self.price / self.old_price) * 100
+        return 100 - new_price
     
 
 class AccessoryImages(models.Model):

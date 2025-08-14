@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     # custom apps
     'core',
     'userauths',
+    # 'templatetags',
 ]
 
 MIDDLEWARE = [
@@ -66,6 +67,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                # custom context processors
+                'core.context_processors.category_context_processor',
             ],
         },
     },

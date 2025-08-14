@@ -39,32 +39,34 @@
             <ul class="navbar-nav d-flex align-items-center flex-grow-1 mt-3 pe-3">
               <!-- search bar and accordion menu -->
               <li class="nav-item w-100 d-block d-lg-none">
-                <div class="accordion mb-2 " id="accordionExample">
+                <div class="accordion mb-2" id="accordionExample">
                   <!-- main menu item -->
+                  {% for category in categories %}
                   <div class="accordion-item text-white bg-transparent">
-                    <h2 class="accordion-header" id="headingOne">
+                    {% if category.children.exists %}
+                    <h2 class="accordion-header" id="headingOne{{ forloop.counter }}">
                       <!-- menu item 1 -->
-                      <button class="accordion-button collapsed shadow-none text-white" style="background-color: transparent;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                        گوشی آیفون
+                      <button class="accordion-button collapsed shadow-none text-white border-bottom" style="background-color: transparent;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne{{ forloop.counter }}" aria-expanded="false" aria-controls="collapseOne{{ forloop.counter }}">
+                        {{ category.title }}
                       </button>
                     </h2>
-                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                    <div id="collapseOne{{ forloop.counter }}" class="accordion-collapse collapse" aria-labelledby="headingOne{{ forloop.counter }}" data-bs-parent="#accordionExample">
                       <!-- submenu items 1 -->
+                       {% for child in category.children.all %}
                       <div class="accordion-body">
-                        iphone 12
+                        {{ child.title }}
                       </div>
-                      <div class="accordion-body">
-                        iphone 13
-                      </div>
-                      <div class="accordion-body">
-                        iphone 14
-                      </div>
-                      <div class="accordion-body">
-                        iphone 15
-                      </div>
+                      {% endfor %}
                     </div>
+                    {% else %}
+                    <h2 class="accordion-header px-4 py-2"><span class="fs-5 shadow-none text-white">{{ category.title }}</span></h2>
+                    {% endif %}
                   </div>
-                  <div class="accordion-item  bg-transparent text-white">
+                  {% endfor %}
+
+
+
+                  <!-- <div class="accordion-item  bg-transparent text-white">
                     <h2 class="accordion-header" id="headingTwo">
                       <button class="accordion-button collapsed shadow-none text-white" style="background-color: transparent;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                         گوشی دست دوم
@@ -109,7 +111,7 @@
                       </div>
                       </div>
                     </div>
-                  </div>
+                  </div> -->
                 </div>
               </li>
               <li class="nav-item">
@@ -153,21 +155,23 @@
           <!-- navbar number 2 -->
           <nav class="custom-dropdown dropdown-hover border-bottom d-none d-lg-block" id="myNavbar">
             <ul class="d-flex align-items-center">
-              <li><a class="text-black " href="#"><i class="bi bi-house-door"></i> خانه</a></li>
+              <li><a class="text-black " href="{% url 'core:index' %}"><i class="bi bi-house-door"></i> خانه</a></li>
               <i class="line-account"></i>
               <li>
                 <a href="#" class="text-black "><i class="bi bi-phone"></i> محصولات<i class="bi bi-arrow-down"></i></a>
-                <ul class="border border-1 border-dark rounded mt-3 ps-1 pt-1 pb-2 bg-light ">
-                  <li><a class="text-black " href="#">طراحی سایت</a></li>
-                  <li>
-                    <a class="text-black " href="#">برنامه‌نویسی &raquo;</a>
+                <ul class="border border-1 border-dark rounded mt-3 ps-1 pt-1 pb-2 bg-light">
+                  {% for category in categories %}
+                  <li class="border-bottom">
+                    <a class="text-black" href="#">{{ category.title }} <span style="margin-right: 3px;">{% if category.children.exists %}<i class="bi bi-arrow-left-short"></i>{% endif %}</span> </a>
+                    {% if category.children.exists %}
                     <ul class="border border-1 border-dark rounded ps-1 pt-1 pb-2 bg-light">
-                      <li><a class="text-black " href="#">فرانت‌اند</a></li>
-                      <li><a class="text-black " href="#">بک‌اند</a></li>
-                      <li><a class="text-black " href="#">فول‌استک</a></li>
+                      {% for child in category.children.all %}
+                      <li class="border-bottom"><a class="text-black" href="#">{{ child.title }}</a></li>
+                      {% endfor %}
                     </ul>
+                    {% endif %}
                   </li>
-                  <li><a class="text-black " href="#">سئو</a></li>
+                  {% endfor %}
                 </ul>
               </li>
               <i class="line-account"></i>
@@ -187,7 +191,7 @@
 
     <!-- footer -->
     <div class="container-fluid footer">
-      <div class="d-flex justify-content-between align-items-center pt-3">
+      <div class="d-flex justify-content-between align-items-center pt-2">
         <img src="{% static '/images/logos/00-100.jpg' %}" style="width: 125px;" alt="">
         <button class="btn btn-dark h-25" id="back-to-top-btn">برگشت به بالا<i class="bi bi-arrow-up"></i></button>
       </div>

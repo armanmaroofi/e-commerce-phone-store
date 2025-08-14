@@ -1,8 +1,43 @@
 from django.shortcuts import render
+from core.models import Category, Phone, PhoneImages, PhoneColors, Accessory, AccessoryImages
 
 # Create your views here.
 def index(request):
-    return render(request, 'core/index.html')
+    phones = Phone.objects.all().order_by('-id')
+    accessories = Accessory.objects.all().order_by('-id')
+    
+    context = {
+        'phones' : phones,
+        'accessories' : accessories,
+    }
+    return render(request, 'core/index.html', context)
+
+def product_list_view(request, ptype):
+    if ptype == 'phone':
+        products = Phone.objects.all().order_by('-id')
+    elif ptype == 'accessory':
+        products = Accessory.objects.all().order_by('-id')
+    else:
+        products = []
+        title = 'یافت نشد'
+    
+    context = {
+        'products' : products
+    }
+    return render(request, 'core/products_list.html', context)
+
+
+def category_list_view(request):
+    categories = Category.objects.all()
+    
+    context = {
+        'categories' : categories,
+    }
+    
+    
+    
+    
+    
 
 
 
@@ -34,4 +69,5 @@ def index(request):
     {% endif %}
 </li>
 {% endfor %}
+
 '''
