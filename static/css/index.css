@@ -441,7 +441,7 @@ body{
 
 @media(max-width: 991px){
   .sidebar{
-    background-color: rgba(52, 52, 52, 0.363);
+    background-color: rgba(52, 52, 52, 0.665);
     backdrop-filter: blur(7px);
   }
   .sidebar2{

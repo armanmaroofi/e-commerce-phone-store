@@ -10,6 +10,8 @@ class Category(models.Model):
     cid = ShortUUIDField(unique=True, length=10, max_length=20, prefix='cat', alphabet='abcdefgh12345') # catacegh1325
     title = models.CharField(max_length=100, verbose_name='نام دسته بندی')
     parent = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, related_name='children')
+    ptype = models.CharField(max_length=20, choices=(('phone','Phone'), ('accessory','Accessory')), null=True)
+
     # slug = models.SlugField(unique=True, allow_unicode=True, null=False)  # for URLs
     class Meta:
         verbose_name_plural = 'Categories'
@@ -147,7 +149,14 @@ class AccessoryImages(models.Model):
         verbose_name_plural = 'Accessory Images'
 
 
+class Carousel(models.Model):
+    image = ResizedImageField(size=[1280, 720], quality=100, upload_to='carousel_photos/', force_format='WEBP')
 
+    class Meta:
+        verbose_name_plural = 'Carousel Images'
+
+    def carousel_image(self):
+        return mark_safe('<img src="%s" width="50" height="50"/>' % (self.image.url))
 
 # model structures for cart, cart items and product review 
 # STATUS_CHOICE = (

@@ -14,7 +14,7 @@ def sign_up_view(request):
         if form.is_valid():
             form.save()
             messages.success(request, 'حساب شما با موفقیت ایجاد شد. رمز یکبار مصرف به ایمیل شما ارسال شد. برای فعال سازی ایمیل، رمز یکبار مصرف را وارد کنید.')
-            return redirect('verify_email', username = request.POST['username'])
+            return redirect('userauth:verify_email', username = request.POST['username'])
     context = {'form' : form}
     return render(request, 'userauths/sign_up.html', context)
 
@@ -31,16 +31,16 @@ def verify_email_view(request, username):
                 user.is_active = True
                 user.save()
                 messages.success(request, 'حساب شما با موفقیت فعال شد. میتوانید وارد شوید.')
-                return redirect('sign_in')
+                return redirect('userauth:sign_in')
             # expired token
             else:
                 messages.warning(request, 'رمز شما منقضی شده.')
-                return redirect('verify_email', username = user.username)
+                return redirect('userauth:verify_email', username = user.username)
             
         # invalid otp code
         else:
             messages.warning(request, 'رمز شما صحیح نمیباشد.')
-            return redirect('verify_email', username = user.username)
+            return redirect('userauth:verify_email', username = user.username)
     context = {}
     return render(request, 'userauths/verify_email.html', context)
 
@@ -89,10 +89,10 @@ def resend_otp_view(request):
                 html_message=html_message
             )
             messages.success(request, 'یک رمز جدید برای شما ایمیل شد.')
-            return redirect('verify_email', username = user.username)
+            return redirect('userauth:verify_email', username = user.username)
         else:
             messages.warning(request, 'ایمیل یافت نشد، ایمیل صحیح را وارد کنید.')
-            return redirect('resend_otp')
+            return redirect('userauth:resend_otp')
     context = {}
     return render(request, 'userauths/resend_otp.html', context)
 
@@ -109,8 +109,13 @@ def sign_in_view(request):
             return redirect('core:index')
         else:
             messages.warning(request, 'حساب وجود ندارد یا رمز نادرست است.')
-            return redirect('sign_in')
+            return redirect('userauth:sign_in')
         
     
     context = {}
     return render(request, 'userauths/sign_in.html', context)
+
+
+def sign_out(request):
+    logout(request)
+    return redirect('core:index')

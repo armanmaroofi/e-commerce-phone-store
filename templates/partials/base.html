@@ -47,15 +47,19 @@
                     <h2 class="accordion-header" id="headingOne{{ forloop.counter }}">
                       <!-- menu item 1 -->
                       <button class="accordion-button collapsed shadow-none text-white border-bottom" style="background-color: transparent;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne{{ forloop.counter }}" aria-expanded="false" aria-controls="collapseOne{{ forloop.counter }}">
+                        <!-- <a style="text-decoration: none; color: white;" href="{% url 'core:category_product_list' category.cid category.ptype %}"> -->
                         {{ category.title }}
+                        <!-- </a> -->
                       </button>
                     </h2>
                     <div id="collapseOne{{ forloop.counter }}" class="accordion-collapse collapse" aria-labelledby="headingOne{{ forloop.counter }}" data-bs-parent="#accordionExample">
                       <!-- submenu items 1 -->
                        {% for child in category.children.all %}
+                      <a style="text-decoration: none; color: white;" href="{% url 'core:category_product_list' child.cid category.ptype %}">
                       <div class="accordion-body">
                         {{ child.title }}
                       </div>
+                      </a>
                       {% endfor %}
                     </div>
                     {% else %}
@@ -135,9 +139,14 @@
               </li>
               <i class="line-account me-3"></i>
               <!-- sign in/up -->
-              <li class="nav-item me-3 ">
-                <a href="" class="text-decoration-none me-1 si">ورود</a>
-                <a href="" class="text-white text-decoration-none px-3 py-1 bg-secondary rounded-4 ">ثبت نام</a>
+              <li class="nav-item me-3">
+                {% if user.is_authenticated %}
+                <p class="m-0 bg-info rounded p-1">سلام {{ user.username }}</p>
+                <a href="{% url 'userauth:sign_out' %}" class="text-decoration-none me-1 si">خروج از حساب</a>
+                {% else %}
+                <a href="{% url 'userauth:sign_in' %}" class="text-decoration-none me-1 si">ورود</a>
+                <a href="{% url 'userauth:sign_up' %}" class="text-white text-decoration-none px-3 py-1 bg-secondary rounded-4 ">ثبت نام</a>
+                {% endif %}
               </li>
               <i class="line-account me-2"></i>
               <li class="nav-item ms-3">
@@ -159,14 +168,15 @@
               <i class="line-account"></i>
               <li>
                 <a href="#" class="text-black "><i class="bi bi-phone"></i> محصولات<i class="bi bi-arrow-down"></i></a>
-                <ul class="border border-1 border-dark rounded mt-3 ps-1 pt-1 pb-2 bg-light">
+                <ul class="border border-1 border-dark rounded mt-3 ps-1 bg-light">
                   {% for category in categories %}
                   <li class="border-bottom">
-                    <a class="text-black" href="#">{{ category.title }} <span style="margin-right: 3px;">{% if category.children.exists %}<i class="bi bi-arrow-left-short"></i>{% endif %}</span> </a>
+                    <a class="text-black" href="{% url 'core:category_product_list' category.cid category.ptype %}">{{ category.title }} <span style="margin-right: 3px;">{% if category.children.exists %}<i class="bi bi-arrow-left-short"></i>{% endif %}</span> </a>
                     {% if category.children.exists %}
-                    <ul class="border border-1 border-dark rounded ps-1 pt-1 pb-2 bg-light">
+                    <ul class="border border-1 border-dark rounded ps-1 bg-light">
                       {% for child in category.children.all %}
-                      <li class="border-bottom"><a class="text-black" href="#">{{ child.title }}</a></li>
+                      <!-- style="display: inline-block;" -->
+                      <li class="border-bottom"><a class="text-black" href="{% url 'core:category_product_list' child.cid child.ptype %}">{{ child.title }}</a></li>
                       {% endfor %}
                     </ul>
                     {% endif %}
