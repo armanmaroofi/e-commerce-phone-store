@@ -154,7 +154,7 @@ JAZZMIN_SETTINGS = {
     "site_title": "Mr Phone Admin Page",
     "site_header": "Mr Phone",
     "site_brand": "Mr Phone",
-    "site_logo": "images/logos/IMG_20240702_190704_415.jpg",
+    # "site_logo": "images/logos/IMG_20240702_190704_415.jpg",
     # "login_logo": None,
     "welcome_sign": "Welcome to Mr Phone, Admin!",
 }

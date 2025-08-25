@@ -1,0 +1,51 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+
+    {% block content %}
+    <!-- managers -->
+    <div class="container border rounded-4 mb-4" style="margin-top: 135px;">
+        <h2 class="mt-2 ">مدیران فروشگاه</h2>
+        <div class="row m-2">
+          <div class="col-lg-3 d-flex justify-content-center">
+            <img class="w-75 rounded-5 shadow text-center mb-4" src="{% static '/images/profile photos/premium_photo-1689568126014-06fea9d5d341.jpeg' %}" alt="">
+          </div>
+          <div class="col-lg-9 text-center">
+            <h4 class="mb-2">محمد فلانی</h4>
+            <h4 class="mb-2">فروشگاه : امین واچ ، مسترفون</h4>
+            <h4>شماره تماس : 09134567890</h4>
+          </div>
+        </div>
+
+        <hr class="">
+
+        <div class="row m-2">
+          <div class="col-lg-3 d-flex justify-content-center">
+            <img class="w-75 rounded-5 shadow text-center mb-4" src="{% static '/images/profile photos/premium_photo-1689977968861-9c91dbb16049.jpeg' %}" alt="">
+          </div>
+          <div class="col-lg-9 text-center">
+            <h4 class="mb-2">باقر فلانی</h4>
+            <h4 class="mb-2">فروشگاه : مسترفون</h4>
+            <h4>شماره تماس : 09134567890</h4>
+          </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="container border rounded-4 mb-4">
+        <h2 class="mt-2 mb-4 ">آدرس فروشگاه</h2>
+        <div class="row m-2">
+            <div class="col-lg-6 align-self-center mb-2">
+                <h4>
+                    آذربایجان غربی،اشنویه،خیابان کارگر،جنب داروخانه
+                </h4>
+            </div>
+            <div class="col-lg-6">
+                <div class="d-flex justify-content-center">
+                <iframe class="rounded-4 shadow mb-4" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d796.1756058907106!2d45.09419892852722!3d37.040740998253966!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzfCsDAyJzI2LjciTiA0NcKwMDUnNDEuNCJF!5e0!3m2!1sen!2snl!4v1754244314405!5m2!1sen!2snl" width="800" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endblock content %}

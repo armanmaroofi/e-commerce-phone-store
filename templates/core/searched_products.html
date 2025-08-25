@@ -1,0 +1,100 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% load price_filters %}
+
+{% block content %}
+<!-- containes filter and products -->
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-3">
+      <!-- filter -->
+      <nav class="navbar navbar-expand-lg border border-0 border-opacity-75 rounded mb-2 sticky-top filter-nav" style="padding-top: 125px;">
+        <div class="container-fluid">
+           <div class="d-flex">
+          <button class="navbar-toggler text-black border-0 shadow-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar2" aria-controls="offcanvasNavbar2">
+            <span class="">فیلترها<i class="bi bi-sliders2 ms-2 fs-5"></i></span>
+          </button>
+          </div>
+        
+      <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar2" aria-labelledby="offcanvasNavbar2Label">
+        <div class="offcanvas-header">
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <h6 class="text-center" ><i class="bi bi-sliders2"></i>فیلترها</h6>
+        <hr>
+
+
+        <!-- only in stock filter -->
+        <form method="GET" action="{% url 'core:search' %}">
+          <div class="form-check form-switch d-flex align-items-center justify-content-between mb-2">
+            <label class="form-check-label pe-5" for="flexSwitchCheckChecked">فقط کالاهای موجود</label>
+            <input name="only_in_stock" class="form-check-input me-4" type="checkbox" role="switch" id="flexSwitchCheckChecked" {% if only_in_stock %} checked {% endif %} onchange="this.form.submit()">
+            <input type="hidden" name="q" value="{{ query }}">
+          </div>
+        </form>
+
+
+      </div>
+      </div>
+      </nav>
+      <!-- /filter -->
+    </div>
+    <div class="col-lg-9">
+      <!-- /sort products -->
+      <div class="container justify-content-center" style="margin-top: 125px;">
+        <div class="row justify-content-center justify-content-lg-start">
+          <h3>جستوجو برای "{{ query }}"</h3>
+          {% if products.count == 0 %}<h3>محصولی یافت نشد💔</h3>{% endif %}
+            <p class="m-0">{{ products.count }} کالا یافت شد</p>
+            {% for product in products %}
+            <div class="product-card mb-5">
+                <div class="product-image">
+                    {% if product.get_percentage != 0 %}
+                    <span class="discount-tag">{{product.get_percentage|floatformat:0}}% تخفیف</span>
+                    {% endif %}
+                    <img src="{{ product.image.url }}" class="product-thumb" alt="">
+                    <a href="{% url 'core:single_product' product.pid %}"><button class="card-btn">ادامه خرید</button></a>
+                </div>
+                <div class="product-info">
+                    <a href="{% url 'core:single_product' product.pid %}">
+                        <h2 class="product-brand">{{ product.title }}</h2>
+                    </a>
+                    <p class="product-short-description">{{ product.description|truncatechars:40 }}</p>
+                    {% if product.price != product.old_price %}
+                    <span class="actual-price">{{ product.old_price|intcomma_fa }}</span>
+                    {% endif %}
+                    <span class="price">{{ product.price|intcomma_fa }} تومان</span>
+                </div>
+            </div>
+            {% endfor %}
+
+
+          <!-- this is the pagination bar -->
+          <nav aria-label="..." class="d-flex justify-content-center">
+            <ul class="pagination">
+              <!-- this is a disabled state -->
+              <li class="page-item disabled">
+                <span class="page-link">قبلی</span>
+              </li>
+              <li class="page-item"><a class="page-link" href="#">1</a></li>
+              <!-- this is the active page -->
+              <li class="page-item active" aria-current="page">
+                <span class="page-link">2</span>
+              </li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#">بعدی</a>
+              </li>
+            </ul>
+          </nav>
+            
+            
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+{% endblock content %}

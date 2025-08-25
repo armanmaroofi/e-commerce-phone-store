@@ -22,7 +22,7 @@
     <nav class="navbar navbar-expand-lg fixed-top navbar-bg bg-light">
       <div class="container">
         <!-- logo -->
-        <a class="logo-pic navbar-brand mb-4" href="#"><img src="{% static '/images/logos/00-100.jpg' %}" alt="" style="width: 50px; border-radius: 10dvh;"></a>
+        <a class="logo-pic navbar-brand mb-4" href="{% url 'core:index' %}"><img src="{% static '/images/logos/00-100.jpg' %}" alt="" style="width: 50px; border-radius: 10dvh;"></a>
         <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -47,15 +47,13 @@
                     <h2 class="accordion-header" id="headingOne{{ forloop.counter }}">
                       <!-- menu item 1 -->
                       <button class="accordion-button collapsed shadow-none text-white border-bottom" style="background-color: transparent;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne{{ forloop.counter }}" aria-expanded="false" aria-controls="collapseOne{{ forloop.counter }}">
-                        <!-- <a style="text-decoration: none; color: white;" href="{% url 'core:category_product_list' category.cid category.ptype %}"> -->
                         {{ category.title }}
-                        <!-- </a> -->
                       </button>
                     </h2>
                     <div id="collapseOne{{ forloop.counter }}" class="accordion-collapse collapse" aria-labelledby="headingOne{{ forloop.counter }}" data-bs-parent="#accordionExample">
                       <!-- submenu items 1 -->
                        {% for child in category.children.all %}
-                      <a style="text-decoration: none; color: white;" href="{% url 'core:category_product_list' child.cid category.ptype %}">
+                      <a style="text-decoration: none; color: white;" href="{% url 'core:category_product_list' child.cid %}">
                       <div class="accordion-body">
                         {{ child.title }}
                       </div>
@@ -119,12 +117,13 @@
                 </div>
               </li>
               <li class="nav-item">
-                <form class="d-flex" role="search">
+                <!-- search -->
+                <form method="GET" action="{% url 'core:search' %}" class="d-flex" role="search">
                   <div class="input-group">
-                    <button class="btn btn-light border border-1 border-secondary border-opacity-50" type="search" placeholder="Search" aria-label="Search" id="button-addon1" style="border-top-right-radius: 16px; border-bottom-right-radius: 16px;">
+                    <button class="btn btn-light border border-1 border-secondary border-opacity-50" type="submit" placeholder="Search" aria-label="Search" id="button-addon1" style="border-top-right-radius: 16px; border-bottom-right-radius: 16px;">
                       <i class="bi bi-search"></i>
                     </button>
-                    <input type="text" class="form-control" placeholder="جستوجو در مسترفون..." aria-label="Example text with button addon" aria-describedby="button-addon1" style="border-top-left-radius: 16px; border-bottom-left-radius: 16px;">
+                    <input type="text" class="form-control" placeholder="جستوجو در مسترفون..." aria-label="Example text with button addon" aria-describedby="button-addon1" style="border-top-left-radius: 16px; border-bottom-left-radius: 16px;" name="q" value="{{ search_query }}">
                   </div>
                 </form>
               </li>
@@ -171,12 +170,12 @@
                 <ul class="border border-1 border-dark rounded mt-3 ps-1 bg-light">
                   {% for category in categories %}
                   <li class="border-bottom">
-                    <a class="text-black" href="{% url 'core:category_product_list' category.cid category.ptype %}">{{ category.title }} <span style="margin-right: 3px;">{% if category.children.exists %}<i class="bi bi-arrow-left-short"></i>{% endif %}</span> </a>
+                    <a class="text-black" href="{% url 'core:category_product_list' category.cid %}">{{ category.title }} <span style="margin-right: 3px;">{% if category.children.exists %}<i class="bi bi-arrow-left-short"></i>{% endif %}</span> </a>
                     {% if category.children.exists %}
                     <ul class="border border-1 border-dark rounded ps-1 bg-light">
                       {% for child in category.children.all %}
                       <!-- style="display: inline-block;" -->
-                      <li class="border-bottom"><a class="text-black" href="{% url 'core:category_product_list' child.cid child.ptype %}">{{ child.title }}</a></li>
+                      <li class="border-bottom"><a class="text-black" href="{% url 'core:category_product_list' child.cid %}">{{ child.title }}</a></li>
                       {% endfor %}
                     </ul>
                     {% endif %}
@@ -185,7 +184,7 @@
                 </ul>
               </li>
               <i class="line-account"></i>
-              <li><a class="text-black " href="#"><i class="bi bi-telephone"></i> تماس با ما</a></li>
+              <li><a class="text-black " href="{% url 'core:about_us' %}"><i class="bi bi-telephone"></i> تماس با ما</a></li>
             </ul>
           </nav>
         </div>

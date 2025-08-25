@@ -23,27 +23,45 @@
               <button class="btn dropdown-toggle border-0 shadow-none fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 ترتیب
               </button>
-              <ul class="dropdown-menu fs-1 text-center">
-                  <li><a class="active" href="">پرفروش ترین</a></li>
-                  <li><a href="">بیشترین قیمت</a></li>
-                  <li><a href="">کمترین قیمت</a></li>
-                  <li><a href="">جدیدترین</a></li>
-              </ul>
+              <form method="GET" action="{% url 'core:product_list' %}">
+                <ul class="dropdown-menu fs-1 text-center">
+                  <li>
+                    <button class="shadow-none border-0 bg-transparent {% if sort == 'highest_price' %}active{% endif %}" style="font-size: 14px;" type="submit" name="sort" value="highest_price">بیشترین قیمت</button>
+                  </li>
+                  <li>
+                    <button class="shadow-none border-0 bg-transparent {% if sort == 'lowest_price' %}active{% endif %}" style="font-size: 14px;" type="submit" name="sort" value="lowest_price">کمترین قیمت</button>
+                  </li>
+                  <li>
+                    <button class="shadow-none border-0 bg-transparent {% if sort == 'newest' %}active{% endif %}" style="font-size: 14px;" type="submit" name="sort" value="newest">جدیدترین</button>
+                  </li>
+                  <li>
+                    <button class="shadow-none border-0 bg-transparent {% if sort == 'oldest' %}active{% endif %}" style="font-size: 14px;" type="submit" name="sort" value="oldest">قدیمی ترین</button>
+                  </li>
+                </ul>
+              </form>
             </div>
           </div>
+
+
           </div>
         
       <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar2" aria-labelledby="offcanvasNavbar2Label">
         <div class="offcanvas-header">
-          <!-- <h5 class="offcanvas-title" id="offcanvasNavbar2Label">Menu 2</h5> -->
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <h6 class="text-center" ><i class="bi bi-sliders2"></i>فیلترها</h6>
         <hr>
-        <div class="form-check form-switch d-flex align-items-center justify-content-between mb-2">
-          <label class="form-check-label pe-5" for="flexSwitchCheckChecked">فقط کالاهای موجود</label>
-          <input class="form-check-input me-4" type="checkbox" role="switch" id="flexSwitchCheckChecked" checked>
-        </div>
+
+
+        <!-- in stock filter -->
+        <form method="GET" action="{% url 'core:product_list' %}">
+          <div class="form-check form-switch d-flex align-items-center justify-content-between mb-2">
+            <label class="form-check-label pe-5" for="flexSwitchCheckChecked">فقط کالاهای موجود</label>
+            <input name="only_in_stock" class="form-check-input me-4" type="checkbox" role="switch" id="flexSwitchCheckChecked" {% if only_in_stock %} checked {% endif %} onchange="this.form.submit()">
+          </div>
+        </form>
+
+
         <div class="offcanvas-body">
           
           <!-- this is the accordion for the filter products section -->
@@ -55,34 +73,34 @@
             <div class="accordion-item">
               <h2 class="accordion-header" id="headingOne">
                 <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                  فیلتر براساس قیمت
+                  فیلتر براساس قیمت(تومان)
                 </button>
               </h2>
               <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
                 <div class="accordion-body">
                   <div class="container">
-                    <form>
+                    <form method="GET" action="{% url 'core:product_list' %}">
                       <div class="mb-3">
                         <!-- Min Price Slider -->
                         <label for="minPriceRange" class="form-label">محدوده قیمت از:</label>
                         <div class="d-flex justify-content-between">
-                          <span id="minPrice">0</span> <!-- Display the current min value -->
-                          <span id="maxPrice">1000</span> <!-- Display the current max value -->
+                          <span id="minPrice">{{ product_min_max.min_price }}</span> <!-- Display the current min value -->
+                          <span id="maxPrice">{{ product_min_max.max_price }}</span> <!-- Display the current max value -->
                         </div>
-                        <input type="range" class="form-range" min="0" max="1000" step="10" id="minPriceRange" value="0">
+                        <input type="range" class="form-range" min="{{ product_min_max.min_price }}" max="{{ product_min_max.max_price }}" step="10" id="minPriceRange" value="{% if min_price %}{{ min_price }}{% else %}{{ product_min_max.min_price }}{% endif %}">
 
                         <!-- Max Price Slider -->
                         <label for="maxPriceRange" class="form-label">محدوده قیمت تا:</label>
-                        <input type="range" class="form-range mt-3" min="0" max="1000" step="10" id="maxPriceRange" value="1000">
+                        <input type="range" class="form-range mt-3" min="{{ product_min_max.min_price }}" max="{{ product_min_max.max_price }}" step="10" id="maxPriceRange" value="{% if max_price %}{{ max_price }}{% else %}{{ product_min_max.max_price }}{% endif %}">
                       </div>
 
                       <!-- Input Fields for Manual Price -->
                       <div class="d-flex justify-content-between">
-                        <input type="number" class="form-control me-1" id="minPriceInput" value="0" min="0" step="10">
-                        <input type="number" class="form-control" id="maxPriceInput" value="1000" max="10000" step="10">
+                        <input type="number" name="min_price" class="form-control me-1" id="minPriceInput" value="{% if min_price %}{{ min_price }}{% else %}{{ product_min_max.min_price }}{% endif %}" min="{{ product_min_max.min_price }}">
+                        <input type="number" name="max_price" class="form-control" id="maxPriceInput" value="{% if max_price %}{{ max_price }}{% else %}{{ product_min_max.max_price }}{% endif %}" max="{{ product_min_max.max_price }}">
                       </div>
 
-                      <button type="submit" class="btn btn-primary mt-3">اعمال فیلتر</button>
+                      <button type="submit" id="price-filter-btn" class="btn btn-primary w-100 mt-3">اعمال فیلتر</button>
                     </form>
                   </div>
                 </div>
@@ -91,46 +109,75 @@
 
 
 
+            <!-- filter based on battery percentage -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingZero">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseZero" aria-expanded="false" aria-controls="collapseOne">
+                  بر اساس درصد باتری
+                </button>
+              </h2>
+              <form method="GET" action="{% url 'core:product_list' %}">
+              <div id="collapseZero" class="accordion-collapse collapse" aria-labelledby="headingZero" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  <label for="customRange1" class="form-label">حداقل درصد باتری : <span for="percentageRange" id="range_value"></span> %</label>
+                  <input type="range" class="form-range" id="percentageRange" min="0" max="100" value="{{ battery_filter|default:80 }}" name="battery_filter">
+                  <button type="submit" id="price-filter-btn" class="btn btn-primary w-100 mt-3">اعمال فیلتر</button>
+                </div>
+              </div>
+              </form>
+            </div>
 
 
 
-            <!-- brands filter -->
+
+
+            <!-- ram filter -->
             <div class="accordion-item">
               <h2 class="accordion-header" id="headingTwo">
                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                  برندها
+                  بر اساس رم
                 </button>
               </h2>
               <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
                 <div class="accordion-body">
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" checked>
-                    <label class="form-check-label" for="flexCheckDefault">
-                      آیفون 16
-                    </label>
-                  </div>
-
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
-                    <label class="form-check-label" for="flexCheckChecked">
-                      آیفون 15
-                    </label>
-                  </div>
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
-                    <label class="form-check-label" for="flexCheckChecked">
-                      آیفون 14
-                    </label>
-                  </div>
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
-                    <label class="form-check-label" for="flexCheckChecked">
-                      samsung
-                    </label>
-                  </div>
+                  <form method="GET" action="{% url 'core:product_list' %}">
+                    <div class="form-check">
+                      <input class="form-check-input" name="ram_filter" value="4" type="radio" name="flexRadioDefault" id="flexRadioDefault1" {% if ram_filter == '4' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault1">
+                        4 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="ram_filter" value="6" type="radio" name="flexRadioDefault" id="flexRadioDefault2" {% if ram_filter == '6' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault2">
+                        6 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="ram_filter" value="8" type="radio" name="flexRadioDefault" id="flexRadioDefault3" {% if ram_filter == '8' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault3">
+                        8 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="ram_filter" value="12" type="radio" name="flexRadioDefault" id="flexRadioDefault4" {% if ram_filter == '12' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault4">
+                        12 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="ram_filter" value="16" type="radio" name="flexRadioDefault" id="flexRadioDefault5" {% if ram_filter == '16' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault5">
+                        16 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="ram_filter" value="32" type="radio" name="flexRadioDefault" id="flexRadioDefault6" {% if ram_filter == '32' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault6">
+                        32 GB
+                      </label>
+                    </div>
+                  </form>
                 </div>
               </div>
             </div>
@@ -147,42 +194,55 @@
               </h2>
               <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
                 <div class="accordion-body">
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
-                    <label class="form-check-label" for="flexCheckChecked">
-                      64
-                    </label>
-                  </div>
-
-
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" checked>
-                    <label class="form-check-label" for="flexCheckDefault">
-                      128
-                    </label>
-                  </div>
-
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
-                    <label class="form-check-label" for="flexCheckChecked">
-                      256
-                    </label>
-                  </div>
-
-                
-
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
-                    <label class="form-check-label" for="flexCheckChecked">
-                      512
-                    </label>
-                  </div>
+                  <form method="GET" action="{% url 'core:product_list' %}">
+                    <div class="form-check">
+                      <input class="form-check-input" name="storage_filter" value="16" type="radio" name="flexRadioDefault" id="flexRadioDefault1" {% if storage_filter == '16' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault1">
+                        16 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="storage_filter" value="32" type="radio" name="flexRadioDefault" id="flexRadioDefault2" {% if storage_filter == '32' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault2">
+                        32 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="storage_filter" value="64" type="radio" name="flexRadioDefault" id="flexRadioDefault3" {% if storage_filter == '64' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault3">
+                        64 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="storage_filter" value="128" type="radio" name="flexRadioDefault" id="flexRadioDefaul4" {% if storage_filter == '128' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault4">
+                        128 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="storage_filter" value="256" type="radio" name="flexRadioDefault" id="flexRadioDefault5" {% if storage_filter == '256' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault5">
+                        256 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="storage_filter" value="512" type="radio" name="flexRadioDefault" id="flexRadioDefault6" {% if storage_filter == '512' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault6">
+                        512 GB
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" name="storage_filter" value="1024" type="radio" name="flexRadioDefault" id="flexRadioDefault7" {% if storage_filter == '1024' %} checked {% endif %} onchange="this.form.submit()">
+                      <label class="form-check-label" for="flexRadioDefault7">
+                        1024 GB
+                      </label>
+                    </div>
+                  </form>
                 </div>
               </div>
             </div>
+
+
           </div>
         </div>
       </div>
@@ -196,21 +256,16 @@
       <div class="d-none d-lg-flex small-filter p-2 w-75 mb-4" style="margin-top: 125px; margin-right: 90px;">
           <!-- Large screens: show horizontal buttons -->
           <div class="d-flex align-items-center w-100 justify-content-between">
-            <div>
-              <p class="m-0 d-inline fw-bold me-2">ترتیب:</p>
-              <a class="active me-3" href="">
-                پرفروش ترین
-              </a>
-              <a class="me-3" href="">
-                بیشترین قیمت
-              </a>
-              <a class="me-3" href="">
-                کمترین قیمت
-              </a>
-              <a href="">
-                جدیدترین
-              </a>
-            </div>
+            <form method="GET" action="{% url 'core:product_list' %}">
+              <div>
+                <p class="m-0 d-inline fw-bold me-2">ترتیب:</p>
+                <!-- <button class="shadow-none border-0 active" style="font-size: 14px;" type="submit" name="sort" value="highest_off">بیشترین تخفیف</button> -->
+                <button class="shadow-none border-0 {% if sort == 'highest_price' %}active{% endif %}" style="font-size: 14px;" type="submit" name="sort" value="highest_price">بیشترین قیمت</button>
+                <button class="shadow-none border-0 {% if sort == 'lowest_price' %}active{% endif %}" style="font-size: 14px;" type="submit" name="sort" value="lowest_price">کمترین قیمت</button>
+                <button class="shadow-none border-0 {% if sort == 'newest' %}active{% endif %}" style="font-size: 14px;" type="submit" name="sort" value="newest">جدیدترین</button>
+                <button class="shadow-none border-0 {% if sort == 'oldest' %}active{% endif %}" style="font-size: 14px;" type="submit" name="sort" value="oldest">قدیمی ترین</button>
+              </div>
+            </form>
             <div>
               <p class="m-0">{{ products.count }} کالا</p>
             </div>
@@ -219,7 +274,7 @@
       <!-- /sort products -->
       <div class="container justify-content-center">
         <div class="row justify-content-center justify-content-lg-start">
-
+          {% if products.count == 0 %}<h3>محصولی یافت نشد💔</h3>{% endif %}
             {% for product in products %}
             <div class="product-card mb-5">
                 <div class="product-image">
@@ -227,10 +282,10 @@
                     <span class="discount-tag">{{product.get_percentage|floatformat:0}}% تخفیف</span>
                     {% endif %}
                     <img src="{{ product.image.url }}" class="product-thumb" alt="">
-                    <button class="card-btn">ادامه خرید</button>
+                    <a href="{% url 'core:single_product' product.pid %}"><button class="card-btn">ادامه خرید</button></a>
                 </div>
                 <div class="product-info">
-                    <a href="">
+                    <a href="{% url 'core:single_product' product.pid %}">
                         <h2 class="product-brand">{{ product.title }}</h2>
                     </a>
                     <p class="product-short-description">{{ product.description|truncatechars:40 }}</p>

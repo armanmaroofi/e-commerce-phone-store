@@ -99,3 +99,16 @@ document.getElementById('maxPriceInput').addEventListener('input', (e) => {
 maxPriceRange.value = e.target.value;  // Sync the slider with the input field value
 maxPriceLabel.textContent = e.target.value;  // Update the max price label
 });
+
+
+
+
+// battery percentage filter range value eventlistener
+
+const rangeInput = document.getElementById('percentageRange');
+const rangeValueDisplay = document.getElementById('range_value');
+
+rangeInput.addEventListener('input', function() {
+    rangeValueDisplay.innerHTML = this.value;
+});
+rangeValueDisplay.innerHTML = rangeInput.value;

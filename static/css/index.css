@@ -208,7 +208,7 @@ body{
   background: #fff;
   padding: 5px;
   border-radius: 5px;
-  color: #ff7d7d;
+  color: #ff0000;
   right: 10px;
   top: 10px;
   text-transform: capitalize;
@@ -247,6 +247,7 @@ body{
 }
 
 .product-brand {
+  font-size: 26px;
   text-transform: uppercase;
 }
 
@@ -344,7 +345,12 @@ body{
 }
 /* /phones swiper */
 
-
+.banner {
+  transition: transform 0.2s ease;
+}
+.banner:hover {
+  transform: scale(1.1);
+}
 
 
 

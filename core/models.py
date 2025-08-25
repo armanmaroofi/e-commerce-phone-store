@@ -19,12 +19,6 @@ class Category(models.Model):
     def __str__(self):
         return self.title
     
-    
-    
-class Tags(models.Model):
-    pass
-    
-    
 
 class PhoneColors(models.Model):
     color_name = models.CharField(max_length=40)
@@ -34,55 +28,64 @@ class PhoneColors(models.Model):
     class Meta:
         verbose_name_plural = 'Phone Colors'
 
-   
-class Phone(models.Model):
+
+PTYPE_CHOICE = (
+    ('phone', 'Phone'),
+    ('accessory', 'Accessory'),
+)
+
+class Product(models.Model):
     pid = ShortUUIDField(unique=True, length=10, max_length=20, alphabet='abcdefgh12345')
     
-    title = models.CharField(max_length=100, default='Phone')
+    ptype = models.CharField(max_length=20, choices=PTYPE_CHOICE)
+    title = models.CharField(max_length=100, default='Product')
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True)
     description = models.TextField(null=True, blank=True, default='this is products description')
     
     price = models.IntegerField(validators=[MaxValueValidator(1000000000)], default='20000')
     old_price = models.IntegerField(validators=[MaxValueValidator(1000000000)], default='30000')
-    # (help_text='Main image', upload_to='phone_photos/', default='phone.jpg')
-    image = ResizedImageField(size=[800, 800], quality=75, upload_to="phone_photos/", force_format='WEBP')
+
+    image = ResizedImageField(size=[800, 800], quality=75, upload_to="product_photos/", force_format='WEBP')
     in_stock = models.BooleanField(default=True)
 
     # phones can have multiple colors, and each color can belong to multiple phones
-    colors = models.ManyToManyField(PhoneColors, related_name='phones', blank=True)
+    colors = models.ManyToManyField(PhoneColors, help_text="Only for phones", related_name='phones', null=True, blank=True)
     
-    tags = models.ForeignKey(Tags, on_delete=models.SET_NULL, null=True, blank=True)
-
+    date = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    sku = ShortUUIDField(unique=True, length=4, max_length=10, prefix='sku', alphabet='1234567890')
+    
+    # only phone fields
     storage = models.PositiveIntegerField(
         help_text="Storage in GB",
-        validators=[MinValueValidator(1)]
+        validators=[MinValueValidator(1)],
+        null=True, blank=True,
     )
 
     ram = models.PositiveIntegerField(
         help_text="RAM in GB",
-        validators=[MinValueValidator(1)]
+        validators=[MinValueValidator(1)],
+        null=True, blank=True,
     )
 
     battery_health = models.PositiveIntegerField(
         help_text="Battery health percentage",
-        validators=[MinValueValidator(1), MaxValueValidator(100)]
+        validators=[MinValueValidator(1), MaxValueValidator(100)],
+        null=True, blank=True,
     )
     
     display_size = models.DecimalField(
         max_digits=3,  # e.g., 6.9 → 2 digits + 1 decimal
         decimal_places=1,
         validators=[MinValueValidator(1.0), MaxValueValidator(10.0)],
-        help_text="Screen size in inches"
+        help_text="Screen size in inches",
+        null=True, blank=True,
     )
     
-    date = models.DateTimeField(auto_now_add=True)
-    updated = models.DateTimeField(auto_now=True)
-    sku = ShortUUIDField(unique=True, length=4, max_length=10, prefix='sku', alphabet='1234567890')
-    
     class Meta:
-        verbose_name_plural = 'Phones'
+        verbose_name_plural = 'Products'
 
-    def phone_image(self):
+    def product_image(self):
         return mark_safe('<img src="%s" width="50" height="50"/>' % (self.image.url))
     
     def __str__(self):
@@ -95,58 +98,12 @@ class Phone(models.Model):
 
 
 # multiple images
-class PhoneImages(models.Model):
-    phone = models.ForeignKey(Phone, on_delete=models.CASCADE, related_name='extra_images')
-    # image = models.ImageField(upload_to='phone_photos/')
-    image = ResizedImageField(size=[800, 800], quality=75, upload_to="phone_photos/", force_format='WEBP')
+class ProductImages(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='extra_images')
+    image = ResizedImageField(size=[800, 800], quality=75, upload_to="product_photos/", force_format='WEBP')
 
     class Meta:
-        verbose_name_plural = 'Phone Images'
-
-
-
-class Accessory(models.Model):
-    pid = ShortUUIDField(unique=True, length=10, max_length=20, alphabet='abcdefgh12345')
-    
-    title = models.CharField(max_length=100, default='Accessory')
-    category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True)
-    description = models.TextField(null=True, blank=True, default='this is products description')
-    
-    price = models.IntegerField(validators=[MaxValueValidator(1000000000)], default='100000')
-    old_price = models.IntegerField(validators=[MaxValueValidator(1000000000)], default='120000')
-    
-    # image = models.ImageField(help_text='Main image', upload_to='accessory_photos/', default='phone.jpg')
-    image = ResizedImageField(size=[800, 800], quality=75, upload_to="accessory_photos/", force_format='WEBP')
-
-    in_stock = models.BooleanField(default=True)
-    
-    tags = models.ForeignKey(Tags, on_delete=models.SET_NULL, null=True, blank=True)
-    
-    date = models.DateTimeField(auto_now_add=True)
-    updated = models.DateTimeField(auto_now=True)
-    sku = ShortUUIDField(unique=True, length=4, max_length=10, prefix='sku', alphabet='1234567890')
-    
-    class Meta:
-        verbose_name_plural = 'Accessories'
-
-    def accessory_image(self):
-        return mark_safe('<img src="%s" width="50" height="50"/>' % (self.image.url))
-    
-    def __str__(self):
-        return self.title
-    
-    def get_percentage(self):
-        new_price = (self.price / self.old_price) * 100
-        return 100 - new_price
-    
-
-class AccessoryImages(models.Model):
-    accessory = models.ForeignKey(Accessory, on_delete=models.CASCADE, related_name='extra_accessory_images')
-    # image = models.ImageField(upload_to='accessory_photos/')
-    image = ResizedImageField(size=[800, 800], quality=75, upload_to="accessory_photos/", force_format='WEBP')
-    
-    class Meta:
-        verbose_name_plural = 'Accessory Images'
+        verbose_name_plural = 'Product Images'
 
 
 class Carousel(models.Model):
@@ -157,6 +114,18 @@ class Carousel(models.Model):
 
     def carousel_image(self):
         return mark_safe('<img src="%s" width="50" height="50"/>' % (self.image.url))
+
+
+class Banner(models.Model):
+    image = ResizedImageField(size=[1200, 900], quality=75, upload_to="banner_photos/", force_format='WEBP')
+    products = models.ManyToManyField(Product, help_text="Choose the products for this banner", related_name='banners')
+    
+    class Meta:
+        verbose_name_plural = 'Banner Images'
+
+    def banner_image(self):
+        return mark_safe('<img src="%s" width="50" height="50"/>' % (self.image.url))
+
 
 # model structures for cart, cart items and product review 
 # STATUS_CHOICE = (
